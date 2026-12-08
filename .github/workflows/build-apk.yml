@@ -32,6 +32,10 @@ jobs:
           echo "PROJECT_DIR=$PROJECT_DIR" >> $GITHUB_ENV
           test -n "$PROJECT_DIR"
 
+      - name: Corregir compatibilidad Java
+        run: |
+          sed -i 's/JavaVersion.VERSION_1_8/JavaVersion.VERSION_17/g' "$PROJECT_DIR/app/build.gradle.kts"
+
       - name: Preparar Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
@@ -47,4 +51,5 @@ jobs:
         with:
           name: Amor-en-Tinta-APK
           path: ${{ env.PROJECT_DIR }}/app/build/outputs/apk/debug/app-debug.apk
+
           
